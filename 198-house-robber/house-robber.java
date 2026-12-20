@@ -1,29 +1,22 @@
 class Solution {
-    int max = Integer.MIN_VALUE;
-    int[] dp ;
-    public int helper(int index,int[] nums){
-        
-        if(index>=nums.length){
-            // max=Math.max(cnt,max);
-            return 0;
-        }
-        if(dp[index]!=-1){
-            return dp[index];
-        }
-
-        int rob = nums[index]+helper(index+2,nums);
-        int steal = helper(index+1,nums);
-
-        return dp[index]=Math.max(rob,steal);
-        // helper(index+2,cnt+nums[index],nums);
-        // helper(index+1,cnt,nums);
-
-    }
     public int rob(int[] nums) {
-        dp= new int[nums.length+1];
-        Arrays.fill(dp,-1);
-        // helper(0,nums);
+        int n = nums.length;
+        if(n == 0) return 0;
+        if(n == 1) return nums[0];
+        
+        int[] dp = new int [n+1];
 
-        return helper(0,nums);
+        dp[0]=0;
+        dp[1]=nums[0];
+
+        for(int i=2;i<=n;i++){
+            int steal = nums[i-1]+dp[i-2];
+            int skip = dp[i-1];
+
+            dp[i] = Math.max(steal,skip);
+        }
+
+        return dp[n];
+
     }
 }
