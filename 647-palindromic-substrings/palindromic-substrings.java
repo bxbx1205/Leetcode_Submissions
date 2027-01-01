@@ -1,4 +1,6 @@
 class Solution {
+    int[] dp;
+
     public boolean isPalindrome(String s) {
         int n = s.length();
 
@@ -20,6 +22,9 @@ class Solution {
         if (i >= s.length())
             return 0;
 
+        if (dp[i] != -1)
+            return dp[i];
+
         int count = 0;
 
         for (int j = i; j < s.length(); j++) {
@@ -29,12 +34,14 @@ class Solution {
                 count++;
         }
 
-        return count + helper(i + 1, "", s);
+        return dp[i] = count + helper(i + 1, "", s);
     }
 
     public int countSubstrings(String s) {
-        if (s.length() == 1)
-            return 1;
+        int n = s.length();
+
+        dp = new int[n];
+        Arrays.fill(dp, -1);
 
         return helper(0, "", s);
     }
